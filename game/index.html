@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruang Arsip Terkunci — The Locked Archive</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<main id="stage">
+  <header id="topbar">
+    <div class="title">
+      <h1>Ruang Arsip Terkunci</h1>
+      <p>The Locked Archive · one room, three locks</p>
+    </div>
+    <div class="stats">
+      <span id="clockStat" title="Time in the room">00:00</span>
+      <span id="moveStat" title="Actions taken">0 moves</span>
+      <span id="lockStat" title="Locks opened">🔒 0/3 locks</span>
+    </div>
+    <div class="tools">
+      <button id="hintBtn" type="button">💡 Hint</button>
+      <button id="soundBtn" type="button" aria-pressed="true">🔊 Sound</button>
+      <button id="restartBtn" type="button">↺ Restart</button>
+    </div>
+  </header>
+
+  <section id="roomWrap">
+    <canvas id="room" width="1280" height="720" aria-label="The locked archive room. Click objects to examine them."></canvas>
+    <div id="tooltip" hidden></div>
+    <div id="toast" hidden></div>
+
+    <div id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div id="modalCard">
+        <button id="modalClose" type="button" aria-label="Close">✕</button>
+        <h2 id="modalTitle">Lock</h2>
+        <div id="modalBody"></div>
+      </div>
+    </div>
+
+    <div id="ending" hidden>
+      <div id="endingCard">
+        <div class="endingSun">✦</div>
+        <h2>You escaped the archive!</h2>
+        <p id="endingText">The door swings open on morning light.</p>
+        <p id="endingStats"></p>
+        <button id="againBtn" type="button">Play again</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="bottombar">
+    <div id="message" aria-live="polite">
+      <strong id="messageHead">The door clicks shut behind you.</strong>
+      <span id="messageBody">Three locks. One quiet room. Examine everything — the archive keeps its clues in plain sight.</span>
+    </div>
+    <div id="inventory" aria-label="Inventory">
+      <span class="invLabel">Inventory</span>
+      <div id="invSlots"></div>
+    </div>
+  </section>
+  <p id="keysHelp">Mouse: click objects · Keys: <b>1–9</b> examine hotspots · <b>H</b> hint · <b>Esc</b> close · <b>R</b> restart</p>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
