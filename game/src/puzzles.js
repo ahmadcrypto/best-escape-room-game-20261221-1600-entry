@@ -122,7 +122,7 @@ export function nextHint(state) {
     : !state.drawerOpen ? 1
     : !state.seen.plaque ? 2
     : !state.safeOpen ? 3
-    : !state.boltOiled ? 4
+    : !state.boltOiled && !has(state, "oilCan") ? 4
     : 5;
   return HINTS[stage];
 }

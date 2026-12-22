@@ -67,7 +67,7 @@ function renderInventory() {
     const slot = document.createElement("div");
     if (has(state, id)) {
       slot.className = "slot full";
-      slot.title = ITEMS[id].blurb;
+      slot.title = `${ITEMS[id].name} — ${ITEMS[id].blurb} (click to examine)`;
       slot.innerHTML = `<span class="icon">${ITEMS[id].icon}</span><span class="name">${ITEMS[id].name}</span>`;
       slot.addEventListener("click", () => {
         sfx.click();

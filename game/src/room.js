@@ -200,6 +200,13 @@ function drawDesk(ctx, state, t) {
   glow.addColorStop(1, "rgba(255,160,60,0)");
   ctx.fillStyle = glow;
   ctx.beginPath(); ctx.arc(438, 392, 250 * flicker, 0, Math.PI * 2); ctx.fill();
+  // warm pool of light spilling across the desk under the shade
+  const pool = ctx.createRadialGradient(438, 462, 6, 438, 462, 150 * flicker);
+  pool.addColorStop(0, "rgba(255,214,130,.34)");
+  pool.addColorStop(0.6, "rgba(255,180,90,.13)");
+  pool.addColorStop(1, "rgba(255,165,70,0)");
+  ctx.fillStyle = pool;
+  ctx.beginPath(); ctx.ellipse(438, 462, 150 * flicker, 30 * flicker, 0, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = "#2c1d10";
   ctx.fillRect(432, 404, 12, 48);
   ctx.beginPath(); ctx.ellipse(438, 454, 30, 7, 0, 0, Math.PI * 2); ctx.fill();
