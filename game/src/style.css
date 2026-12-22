@@ -1,0 +1,141 @@
+/* Ruang Arsip Terkunci — warm archive palette, lamplight on dark wood */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: radial-gradient(1200px 700px at 50% -10%, #3a2a1a 0%, #1c130c 55%, #0d0906 100%);
+  color: #f3e5cf;
+  font-family: Georgia, "Times New Roman", serif;
+  min-height: 100vh;
+}
+#stage { max-width: 1320px; margin: 0 auto; padding: 14px 18px 10px; }
+#topbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 6px 4px 12px;
+}
+.title h1 {
+  margin: 0; font-size: 30px; letter-spacing: .04em; color: #ffd98a;
+  text-shadow: 0 2px 14px rgba(255, 180, 60, .35);
+}
+.title p { margin: 2px 0 0; font-size: 14px; color: #c9a97a; font-style: italic; }
+.stats { display: flex; gap: 10px; }
+.stats span {
+  background: rgba(58, 40, 22, .85); border: 1px solid #7a5a33; border-radius: 999px;
+  padding: 6px 14px; font-size: 15px; color: #ffe9bd; white-space: nowrap;
+}
+.tools { display: flex; gap: 8px; }
+button {
+  font-family: inherit; cursor: pointer; border-radius: 10px;
+  border: 1px solid #9a743f; background: linear-gradient(180deg, #5b4126, #40301c);
+  color: #ffe9bd; padding: 8px 14px; font-size: 15px;
+  box-shadow: 0 2px 8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,220,160,.25);
+}
+button:hover { background: linear-gradient(180deg, #6e4f2d, #4c3820); }
+button:active { transform: translateY(1px); }
+#roomWrap {
+  position: relative; border-radius: 16px; overflow: hidden;
+  border: 3px solid #6e4f2d;
+  box-shadow: 0 24px 60px rgba(0,0,0,.65), 0 0 0 6px rgba(30,20,12,.8), 0 0 90px rgba(255,170,60,.12);
+  background: #241811;
+}
+#room { display: block; width: 100%; height: auto; cursor: pointer; }
+#tooltip {
+  position: absolute; pointer-events: none; z-index: 5;
+  background: rgba(24, 15, 8, .92); color: #ffd98a; border: 1px solid #9a743f;
+  border-radius: 8px; padding: 4px 10px; font-size: 14px; white-space: nowrap;
+  transform: translate(-50%, -130%);
+}
+#toast {
+  position: absolute; left: 50%; top: 26px; transform: translateX(-50%); z-index: 6;
+  background: linear-gradient(180deg, #6e4f2d, #4c3820); color: #fff2d5;
+  border: 1px solid #d9a94f; border-radius: 999px; padding: 9px 22px;
+  font-size: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.55);
+}
+#bottombar {
+  display: flex; gap: 16px; align-items: stretch; margin-top: 14px;
+}
+#message {
+  flex: 1; background: linear-gradient(180deg, rgba(66,46,26,.95), rgba(44,30,17,.95));
+  border: 1px solid #7a5a33; border-radius: 14px; padding: 12px 18px; min-height: 76px;
+}
+#messageHead { display: block; font-size: 19px; color: #ffd98a; margin-bottom: 3px; }
+#messageBody { font-size: 16px; color: #ecd9b8; line-height: 1.45; }
+#inventory {
+  display: flex; align-items: center; gap: 12px;
+  background: linear-gradient(180deg, rgba(66,46,26,.95), rgba(44,30,17,.95));
+  border: 1px solid #7a5a33; border-radius: 14px; padding: 10px 16px;
+}
+.invLabel { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: #c9a97a; }
+#invSlots { display: flex; gap: 10px; }
+.slot {
+  width: 76px; height: 76px; border-radius: 12px; position: relative;
+  border: 2px dashed rgba(201,169,122,.45); background: rgba(20,13,7,.55);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  color: #8f7550; font-size: 11px; text-align: center; padding: 4px;
+}
+.slot.full {
+  border: 2px solid #d9a94f; color: #ffe9bd; cursor: pointer;
+  background: radial-gradient(circle at 50% 35%, rgba(255,190,90,.28), rgba(20,13,7,.6) 70%);
+}
+.slot.full:hover { border-color: #ffd98a; }
+.slot .icon { font-size: 30px; line-height: 1; filter: drop-shadow(0 3px 5px rgba(0,0,0,.6)); }
+.slot .name { font-size: 11px; line-height: 1.15; }
+#keysHelp { text-align: center; color: #9a7f58; font-size: 13px; margin: 10px 0 4px; }
+#modal, #ending {
+  position: absolute; inset: 0; z-index: 10; display: flex;
+  align-items: center; justify-content: center;
+  background: rgba(10, 6, 3, .55); backdrop-filter: blur(2px);
+}
+#modal[hidden], #ending[hidden] { display: none; }
+#modalCard {
+  position: relative; width: 420px; max-width: 92%;
+  background: linear-gradient(180deg, #4a3520, #2e2012);
+  border: 2px solid #b98a45; border-radius: 18px; padding: 22px 26px 26px;
+  box-shadow: 0 30px 70px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,220,160,.3);
+  text-align: center;
+}
+#modalCard h2 { margin: 0 0 6px; color: #ffd98a; font-size: 24px; }
+#modalClose {
+  position: absolute; top: 10px; right: 12px; width: 34px; height: 34px;
+  border-radius: 50%; padding: 0; font-size: 15px;
+}
+.modalHint { color: #d8bd8f; font-style: italic; margin: 0 0 16px; font-size: 15px; }
+#keypadDisplay {
+  font-size: 40px; letter-spacing: .45em; text-indent: .45em; color: #ffe9bd;
+  background: #17100a; border: 1px solid #7a5a33; border-radius: 12px;
+  padding: 10px 0; margin-bottom: 16px; font-family: "Courier New", monospace;
+}
+.keypadGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.keypadGrid button { font-size: 24px; padding: 14px 0; border-radius: 12px; }
+.keypadGrid button.wide { grid-column: span 1; }
+#dialRow { display: flex; justify-content: center; gap: 18px; margin: 8px 0 18px; }
+.dialWheel { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.dialWheel button { width: 56px; height: 36px; font-size: 18px; padding: 0; }
+.dialNum {
+  width: 76px; height: 92px; border-radius: 14px; font-size: 54px;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 30%, #6b543a, #2a1d10 75%);
+  border: 2px solid #b98a45; color: #ffe9bd; font-family: "Courier New", monospace;
+  box-shadow: inset 0 -14px 24px rgba(0,0,0,.6), 0 8px 20px rgba(0,0,0,.5);
+}
+#modalAction { font-size: 18px; padding: 12px 34px; }
+.shake { animation: shake .4s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-9px); }
+  75% { transform: translateX(9px); }
+}
+#endingCard {
+  text-align: center; width: 520px; max-width: 92%;
+  background: linear-gradient(180deg, rgba(90,64,32,.96), rgba(46,32,17,.96));
+  border: 2px solid #ffd98a; border-radius: 20px; padding: 34px 40px;
+  box-shadow: 0 0 120px rgba(255,200,90,.45), 0 30px 70px rgba(0,0,0,.7);
+}
+.endingSun { font-size: 54px; color: #ffd98a; text-shadow: 0 0 34px rgba(255,200,90,.9); }
+#endingCard h2 { color: #ffe9bd; font-size: 32px; margin: 8px 0; }
+#endingCard p { color: #ecd9b8; font-size: 17px; line-height: 1.5; }
+#againBtn { font-size: 18px; padding: 12px 36px; margin-top: 8px; }
+@media (max-width: 900px) {
+  #bottombar { flex-direction: column; }
+  .title h1 { font-size: 22px; }
+  .stats span { font-size: 13px; padding: 5px 10px; }
+}
